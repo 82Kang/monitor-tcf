@@ -811,7 +811,8 @@ def test_only_the_unsent_part_of_a_batch_is_retried(tmp_path, monkeypatch):
     assert len(sent) == count
 
 
-def test_heartbeat_fits_one_message_however_many_sessions():
+def test_heartbeat_is_one_line_however_many_sessions():
     text = check.format_heartbeat(_eighty(), CFG)
-    assert check.fits_one_message(text)
-    assert "80 sessions listed, 80 with seats open" in text and "and 60 more" in text
+    assert "\n" not in text and "SCTCF-" not in text, "a count, never a list"
+    assert "80 sessions listed, 80 with seats open" in text
+    assert "no sessions listed" in check.format_heartbeat([], CFG)

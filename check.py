@@ -502,7 +502,6 @@ ENTITY_BUDGET = 90
 # four-line card. Eighty sittings opened at once in November 2026; as cards that
 # is seven messages, every reminder interval, from each runner.
 COMPACT_OVER = 8
-HEARTBEAT_MAX_SESSIONS = 20
 
 
 def fits_one_message(markup):
@@ -597,34 +596,26 @@ def format_alerts(alerts, compact=False):
 
 
 def format_heartbeat(sessions, cfg):
-    lines = [
-        "💤 <b>%s is alive</b>" % html.escape(cfg.get("label") or "TCF watcher"),
-        "",
-        "Watching <b>%s</b> for test dates on or after <code>%s</code>."
-        % (html.escape(cfg["name_match"]), html.escape(cfg["min_test_date"])),
-    ]
-    if not sessions:
-        lines.append("No sessions listed in that window right now.")
+    """One line: which runner is alive, and how many sessions it can see.
+
+    Deliberately not a list. A heartbeat that listed sessions without Enroll
+    links sat right under the alert that listed the same sessions with them, and
+    read as a broken alert. Seats are the alert's job; this only proves the
+    runner is still looking.
+    """
+    if sessions:
+        count = len(sessions)
+        seen = "%d session%s listed, %d with seats open" % (
+            count, "" if count == 1 else "s", sum(1 for s in sessions if s.available)
+        )
     else:
-        # A heartbeat only has to prove the runner is alive, so it must always
-        # fit one message: past a screenful, count the rest instead.
-        shown = sessions[:HEARTBEAT_MAX_SESSIONS]
-        if len(sessions) > len(shown):
-            lines.append(
-                "%d sessions listed, %d with seats open. The first %d:"
-                % (len(sessions), sum(1 for s in sessions if s.available), len(shown))
-            )
-        lines.append("")
-        for session in shown:
-            mark = "🟢" if session.available else "🔴"
-            state = session.seats_label if session.available else (session.status or "full")
-            lines.append(
-                "%s %s — %s (%s)"
-                % (mark, html.escape(session.date_label), html.escape(state), html.escape(session.number))
-            )
-        if len(sessions) > len(shown):
-            lines.append("… and %d more" % (len(sessions) - len(shown)))
-    return "\n".join(lines)
+        seen = "no sessions listed right now"
+    return "💤 <b>%s is alive</b> — %s on or after <code>%s</code>: %s." % (
+        html.escape(cfg.get("label") or "TCF watcher"),
+        html.escape(cfg["name_match"]),
+        html.escape(cfg["min_test_date"]),
+        seen,
+    )
 
 
 # --------------------------------------------------------------------------- #
