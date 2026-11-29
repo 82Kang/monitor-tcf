@@ -8,6 +8,7 @@ than hand-written guesses.
 import io
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -711,3 +712,106 @@ def test_heartbeat_fires_on_elapsed_time_not_time_of_day(tmp_path, monkeypatch):
     state.write_text(json.dumps(saved))
     check.main(argv)                       # 25h elapsed -> fires again
     assert len(sent) == 2
+
+
+# ------------- a big batch must fit Telegram, and progress must stick -------- #
+#
+# 27 Nov 2026: eighty sittings opened at once. The single combined alert came to
+# 10,120 visible characters and 162 links/tags against Telegram's 4096 and 100,
+# was rejected on every run for a day, and because nothing was saved after a
+# failed send the Mac announced "recovered" every three minutes meanwhile.
+
+
+def _eighty():
+    return [
+        check.Session(sitting("2027-01-%02d" % (1 + i % 28), number="SCTCF-%03d" % i, sid=5000 + i))
+        for i in range(80)
+    ]
+
+
+def _send_env(monkeypatch):
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "token")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "-100")
+
+
+def test_a_big_batch_is_split_into_messages_telegram_accepts():
+    alerts = [(session, "new") for session in _eighty()]
+    assert not check.fits_one_message(check.format_alerts(alerts)), "the bug's precondition"
+
+    messages = check.alert_messages(alerts)
+    assert len(messages) > 1
+    for text, _batch in messages:
+        assert check.fits_one_message(text)
+    carried = [session.id for _text, batch in messages for session, _reason in batch]
+    assert sorted(carried) == sorted(session.id for session, _ in alerts), "each exactly once"
+    for text, batch in messages:
+        for session, _reason in batch:
+            assert session.number in text and session.url in text.replace("&amp;", "&")
+
+
+def test_a_small_batch_is_still_one_detailed_message():
+    alerts = [(s("OPEN"), "new"), (s("Starting soon"), "new")]
+    messages = check.alert_messages(alerts)
+    assert len(messages) == 1
+    assert messages[0][0] == check.format_alerts(alerts)
+
+
+def test_recovery_is_announced_once_even_when_the_alert_cannot_be_sent(tmp_path, monkeypatch):
+    argv, state = _paths(tmp_path)
+    state.write_text(json.dumps(dict(check.empty_state(), consecutive_failures=17, failure_alerted=True)))
+    sent = []
+
+    def recovered_only(token, chat_id, text, **kw):
+        if "recovered" not in text:
+            raise RuntimeError("telegram HTTP 400: message is too long")
+        sent.append(text)
+
+    monkeypatch.setattr(check, "fetch_with_retry", lambda cfg, attempts=3: [s("OPEN")])
+    monkeypatch.setattr(check, "telegram_send", recovered_only)
+    _send_env(monkeypatch)
+
+    assert check.main(argv) == 1, "an undelivered alert still turns the run red"
+    assert check.main(argv) == 1
+    assert check.main(argv) == 1
+    assert len(sent) == 1, "recovered must not repeat on every run"
+    saved = json.loads(state.read_text())
+    assert saved["failure_alerted"] is False and saved["consecutive_failures"] == 0
+    assert str(FIXTURES["OPEN"]["id"]) not in saved["sessions"], "the unsent alert stays owed"
+
+
+def test_only_the_unsent_part_of_a_batch_is_retried(tmp_path, monkeypatch):
+    argv, state = _paths(tmp_path, heartbeat_interval_hours=999999)
+    saved = check.empty_state()
+    saved["last_heartbeat_at"] = datetime.now(timezone.utc).isoformat()
+    state.write_text(json.dumps(saved))
+    sessions = _eighty()
+    sent, allow = [], [1]
+
+    def flaky(token, chat_id, text, **kw):
+        if len(sent) >= allow[0]:
+            raise RuntimeError("The read operation timed out")
+        sent.append(text)
+
+    monkeypatch.setattr(check, "fetch_with_retry", lambda cfg, attempts=3: sessions)
+    monkeypatch.setattr(check, "telegram_send", flaky)
+    _send_env(monkeypatch)
+
+    assert check.main(argv) == 1               # first message lands, the rest fail
+    assert len(sent) == 1
+    stamped = [k for k, v in json.loads(state.read_text())["sessions"].items() if v["last_alert"]]
+    assert 0 < len(stamped) < 80
+
+    allow[0] = 10 ** 6
+    assert check.main(argv) == 0               # channel back: only the remainder goes
+    numbers = [n for text in sent for n in re.findall(r"SCTCF-\d{3}", text)]
+    assert sorted(numbers) == sorted(session.number for session in sessions), "none twice, none lost"
+
+    count = len(sent)
+    assert check.main(argv) == 0               # and then it is quiet
+    assert len(sent) == count
+
+
+def test_heartbeat_fits_one_message_however_many_sessions():
+    text = check.format_heartbeat(_eighty(), CFG)
+    assert check.fits_one_message(text)
+    assert "80 sessions listed, 80 with seats open" in text and "and 60 more" in text

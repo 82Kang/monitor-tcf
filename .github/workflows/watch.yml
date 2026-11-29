@@ -40,6 +40,10 @@ jobs:
         run: python3 check.py
 
       - name: Persist state if it changed
+        # Also after a failed check: when only some messages could be delivered,
+        # check.py records those and exits non-zero. Skipping this step then
+        # would lose that record and send the same messages again next run.
+        if: ${{ !cancelled() }}
         run: |
           if git diff --quiet -- state.json; then
             echo "state unchanged; nothing to commit"

@@ -491,14 +491,83 @@ def format_heading(reason, group):
     return "%s %s — %s, %s" % (emoji, verb, course, when)
 
 
-def format_alerts(alerts):
-    """One combined message for every session that needs announcing."""
+# Telegram rejects a message outright ("Bad Request: message is too long") past
+# 4096 characters of visible text, and only honours the first 100 formatting
+# entities - links past that arrive as dead text. Both budgets sit well inside
+# the real limits because the visible length is estimated here, not measured by
+# Telegram.
+TEXT_BUDGET = 3800
+ENTITY_BUDGET = 90
+# Past this many alerts in one run, each session gets one line instead of a
+# four-line card. Eighty sittings opened at once in November 2026; as cards that
+# is seven messages, every reminder interval, from each runner.
+COMPACT_OVER = 8
+HEARTBEAT_MAX_SESSIONS = 20
+
+
+def fits_one_message(markup):
+    visible = html.unescape(re.sub(r"<[^>]+>", "", markup))
+    units = len(visible.encode("utf-16-le")) // 2  # Telegram counts UTF-16 units
+    entities = len(re.findall(r"<(?:a|b|code)\b", markup))
+    return units <= TEXT_BUDGET and entities <= ENTITY_BUDGET
+
+
+def _compact_lines(group):
+    """One line per session, gathered under the location they share."""
+    lines = []
+    by_location = {}
+    for session in group:
+        by_location.setdefault(session.location, []).append(session)
+    repeat_name = len({session.name for session in group}) > 1
+    for location, sessions in by_location.items():
+        lines.append("")
+        if location:
+            lines.append("📍 %s" % html.escape(location))
+        for session in sessions:
+            when = "date TBC ⚠️ check it is past your cutoff" if session.undated else session.date_label
+            parts = [html.escape(when), html.escape(session.seats_label)]
+            if session.url:
+                parts.append('<a href="%s">Enroll</a>' % html.escape(session.url, quote=True))
+            parts.append(html.escape(session.number))
+            if repeat_name:
+                parts.append(html.escape(session.name))
+            lines.append("📅 " + "  ·  ".join(parts))
+    return lines
+
+
+def alert_messages(alerts):
+    """Split the alerts into as few messages as Telegram will accept.
+
+    Returns [(text, alerts_in_that_message)] so the caller can record each
+    message as delivered on its own. One oversized message is not just one lost
+    alert: it is rejected on every run, forever, and blocks everything queued
+    behind it.
+    """
+    order = {"reopened": 0, "new": 1, "reminder": 2}
+    queue = sorted(alerts, key=lambda alert: order[alert[1]])  # stable
+    compact = len(queue) > COMPACT_OVER
+    messages, batch = [], []
+    for alert in queue:
+        if batch and not fits_one_message(format_alerts(batch + [alert], compact)):
+            messages.append((format_alerts(batch, compact), batch))
+            batch = []
+        batch.append(alert)
+    if batch:
+        messages.append((format_alerts(batch, compact), batch))
+    return messages
+
+
+def format_alerts(alerts, compact=False):
+    """One message for these sessions. Use alert_messages() to stay in budget."""
     blocks = []
     for reason in ("reopened", "new", "reminder"):
         group = [session for session, r in alerts if r == reason]
         if not group:
             continue
         lines = ["<b>%s</b>" % html.escape(format_heading(reason, group))]
+        if compact:
+            blocks.append("\n".join(lines + _compact_lines(group)))
+            continue
         # The heading already names the course; repeat it per block only when the
         # group spans more than one, so a single opening does not say it twice.
         repeat_name = len({session.name for session in group}) > 1
@@ -537,14 +606,24 @@ def format_heartbeat(sessions, cfg):
     if not sessions:
         lines.append("No sessions listed in that window right now.")
     else:
+        # A heartbeat only has to prove the runner is alive, so it must always
+        # fit one message: past a screenful, count the rest instead.
+        shown = sessions[:HEARTBEAT_MAX_SESSIONS]
+        if len(sessions) > len(shown):
+            lines.append(
+                "%d sessions listed, %d with seats open. The first %d:"
+                % (len(sessions), sum(1 for s in sessions if s.available), len(shown))
+            )
         lines.append("")
-        for session in sessions:
+        for session in shown:
             mark = "🟢" if session.available else "🔴"
             state = session.seats_label if session.available else (session.status or "full")
             lines.append(
                 "%s %s — %s (%s)"
                 % (mark, html.escape(session.date_label), html.escape(state), html.escape(session.number))
             )
+        if len(sessions) > len(shown):
+            lines.append("… and %d more" % (len(sessions) - len(shown)))
     return "\n".join(lines)
 
 
@@ -654,6 +733,7 @@ def main(argv=None):
     # field needs to answer is "did it successfully check today".
     state["last_check"] = now.date().isoformat()
 
+    previous_sessions = state.get("sessions") or {}
     alerts, next_sessions = decide(sessions, state, cfg, now)
     state["sessions"] = next_sessions
 
@@ -673,9 +753,11 @@ def main(argv=None):
         % (len(sessions), cfg["min_test_date"], len(alerts))
     )
 
+    outbox = alert_messages(alerts)
+
     if args.dry_run:
-        if alerts:
-            print("\n--- would send ---\n" + format_alerts(alerts))
+        for index, (text, _batch) in enumerate(outbox, 1):
+            print("\n--- would send (%d of %d) ---\n%s" % (index, len(outbox), text))
         if send_heartbeat:
             print("\n--- would send heartbeat ---\n" + format_heartbeat(sessions, cfg))
         return 0
@@ -687,6 +769,13 @@ def main(argv=None):
         save_json(args.state, state)
         return 0
 
+    # Every message is recorded the moment it is delivered, never at the end.
+    # The old all-or-nothing save meant one message that could not be sent threw
+    # away the record of those that had been: with an alert Telegram rejected as
+    # too long, "recovered" went out, the alert failed, nothing was saved, and
+    # the next run announced the recovery again - every three minutes for a day.
+    pending = list(alerts)
+    progress = False
     try:
         if recovered:
             telegram_send(
@@ -694,20 +783,36 @@ def main(argv=None):
                 "✅ <b>%s recovered</b> — checks are succeeding again."
                 % html.escape(cfg.get("label") or "TCF watcher"),
             )
-        if alerts:
-            telegram_send(token, chat_id, format_alerts(alerts))
+            progress = True
+        for text, batch in outbox:
+            telegram_send(token, chat_id, text)
+            mark_delivered(state["sessions"], batch, now)
+            pending = [alert for alert in pending if alert not in batch]
+            progress = True
         if send_heartbeat:
             telegram_send(token, chat_id, format_heartbeat(sessions, cfg))
+            state["last_heartbeat_at"] = now.isoformat()
     except Exception as exc:
         # Deliberately loud and non-zero: the alerting channel itself is broken,
         # so there is no way to tell you from inside it. A red run is the signal.
         print("could not deliver the Telegram message: %s" % exc, file=sys.stderr)
-        print("state not saved; this alert retries on the next run", file=sys.stderr)
+        if not progress:
+            print("state not saved; this alert retries on the next run", file=sys.stderr)
+            return 1
+        # Put the unsent sessions back exactly as they were on disk, so the next
+        # run reaches the same decision about them and sends only those.
+        for session, _reason in pending:
+            if session.id in previous_sessions:
+                state["sessions"][session.id] = previous_sessions[session.id]
+            else:
+                state["sessions"].pop(session.id, None)
+        save_json(args.state, state)
+        print(
+            "saved what was delivered; %d unsent alert(s) retry on the next run" % len(pending),
+            file=sys.stderr,
+        )
         return 1
 
-    mark_delivered(state["sessions"], alerts, now)
-    if send_heartbeat:
-        state["last_heartbeat_at"] = now.isoformat()
     save_json(args.state, state)
     return 0
 
