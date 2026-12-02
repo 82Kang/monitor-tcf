@@ -1,649 +1,353 @@
 {
   "consecutive_failures": 0,
   "failure_alerted": false,
-  "last_check": "2026-12-01",
+  "last_check": "2026-12-02",
   "last_heartbeat_at": "2026-12-01T12:00:02.826075+00:00",
   "last_heartbeat_date": "2026-09-20",
   "sessions": {
     "132923": {
-      "available": true,
+      "available": false,
       "date": "2027-01-08",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC080127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132924": {
-      "available": true,
+      "available": false,
       "date": "2027-01-08",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC080127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132926": {
-      "available": true,
+      "available": false,
       "date": "2027-01-11",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC110127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132927": {
-      "available": true,
+      "available": false,
       "date": "2027-01-11",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC110127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132929": {
-      "available": true,
+      "available": false,
       "date": "2027-01-18",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC180127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132930": {
-      "available": true,
+      "available": false,
       "date": "2027-01-18",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC180127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132932": {
-      "available": true,
+      "available": false,
       "date": "2027-01-25",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC250127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132933": {
-      "available": true,
+      "available": false,
       "date": "2027-01-25",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC250127.2-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132935": {
-      "available": true,
-      "date": "2027-02-01",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC010227-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132936": {
-      "available": true,
-      "date": "2027-02-01",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC010227.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132938": {
-      "available": true,
+      "available": false,
       "date": "2027-02-08",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC080227-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132939": {
-      "available": true,
+      "available": false,
       "date": "2027-02-08",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC080227.2-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132941": {
-      "available": true,
-      "date": "2027-03-01",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC010327-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132942": {
-      "available": true,
-      "date": "2027-03-01",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC010327.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132944": {
-      "available": true,
+      "available": false,
       "date": "2027-03-15",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC150327-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132945": {
-      "available": true,
+      "available": false,
       "date": "2027-03-15",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC150327.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132947": {
-      "available": true,
+      "available": false,
       "date": "2027-03-22",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC220327-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132948": {
-      "available": true,
+      "available": false,
       "date": "2027-03-22",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC220327.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132950": {
-      "available": true,
+      "available": false,
       "date": "2027-01-15",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC150127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132951": {
-      "available": true,
+      "available": false,
       "date": "2027-01-15",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC150127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132953": {
-      "available": true,
+      "available": false,
       "date": "2027-01-22",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC220127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132954": {
-      "available": true,
+      "available": false,
       "date": "2027-01-22",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC220127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132956": {
-      "available": true,
+      "available": false,
       "date": "2027-01-29",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC290127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132957": {
-      "available": true,
+      "available": false,
       "date": "2027-01-29",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC290127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132959": {
-      "available": true,
+      "available": false,
       "date": "2027-01-14",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC140127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132960": {
-      "available": true,
+      "available": false,
       "date": "2027-01-14",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC140127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132962": {
-      "available": true,
+      "available": false,
       "date": "2027-01-21",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC210127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132963": {
-      "available": true,
+      "available": false,
       "date": "2027-01-21",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC210127.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132965": {
-      "available": true,
+      "available": false,
       "date": "2027-01-28",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC280127-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132966": {
-      "available": true,
+      "available": false,
       "date": "2027-01-28",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC280127.2-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132968": {
-      "available": true,
-      "date": "2027-02-04",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC040227-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132969": {
-      "available": true,
-      "date": "2027-02-04",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC040227.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132971": {
-      "available": true,
+      "available": false,
       "date": "2027-02-11",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC110227-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132972": {
-      "available": true,
+      "available": false,
       "date": "2027-02-11",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC110227.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132974": {
-      "available": true,
+      "available": false,
       "date": "2027-02-18",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC180227-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132975": {
-      "available": true,
+      "available": false,
       "date": "2027-02-18",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC180227.2-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132977": {
-      "available": true,
-      "date": "2027-02-05",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC050227-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132978": {
-      "available": true,
-      "date": "2027-02-05",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC050227.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132980": {
-      "available": true,
+      "available": false,
       "date": "2027-02-12",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC120227-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132981": {
-      "available": true,
+      "available": false,
       "date": "2027-02-12",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC120227.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132983": {
-      "available": true,
+      "available": false,
       "date": "2027-02-19",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC190227-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132984": {
-      "available": true,
+      "available": false,
       "date": "2027-02-19",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC190227.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132986": {
-      "available": true,
+      "available": false,
       "date": "2027-02-26",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC260227-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132987": {
-      "available": true,
+      "available": false,
       "date": "2027-02-26",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC260227.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132989": {
-      "available": true,
+      "available": false,
       "date": "2027-03-05",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC050327-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "132990": {
-      "available": true,
-      "date": "2027-03-05",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC050327.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132992": {
-      "available": true,
+      "available": false,
       "date": "2027-03-19",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC190327-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132993": {
-      "available": true,
+      "available": false,
       "date": "2027-03-19",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC190327.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132995": {
-      "available": true,
+      "available": false,
       "date": "2027-03-04",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC040327-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132996": {
-      "available": true,
+      "available": false,
       "date": "2027-03-04",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC040327.2-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132998": {
-      "available": true,
+      "available": false,
       "date": "2027-03-18",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC180327-OV",
-      "spots": 6,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "132999": {
-      "available": true,
+      "available": false,
       "date": "2027-03-18",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
+      "last_alert": null,
       "number": "SCTCFC180327.2-OV",
-      "spots": 6,
-      "status": ""
-    },
-    "133003": {
-      "available": true,
-      "date": "2027-01-08",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC080127-MS",
-      "spots": 12,
-      "status": ""
-    },
-    "133005": {
-      "available": true,
-      "date": "2027-01-11",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC110127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133007": {
-      "available": true,
-      "date": "2027-01-13",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC130127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133009": {
-      "available": true,
-      "date": "2027-01-15",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC150127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133011": {
-      "available": true,
-      "date": "2027-01-18",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC180127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133013": {
-      "available": true,
-      "date": "2027-01-20",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC200127-MS",
-      "spots": 7,
-      "status": ""
-    },
-    "133015": {
-      "available": true,
-      "date": "2027-01-22",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC220127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133017": {
-      "available": true,
-      "date": "2027-01-25",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC250127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133019": {
-      "available": true,
-      "date": "2027-01-27",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC270127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133022": {
-      "available": true,
-      "date": "2027-01-29",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC290127-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133023": {
-      "available": true,
-      "date": "2027-02-01",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC010227-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133025": {
-      "available": true,
-      "date": "2027-02-03",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC030227-MS",
-      "spots": 7,
-      "status": ""
-    },
-    "133027": {
-      "available": true,
-      "date": "2027-02-08",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC080227-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133029": {
-      "available": true,
-      "date": "2027-02-10",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC100227-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133031": {
-      "available": true,
-      "date": "2027-02-12",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC120227-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133033": {
-      "available": true,
-      "date": "2027-02-17",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC170227-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133035": {
-      "available": true,
-      "date": "2027-02-19",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC190227-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133037": {
-      "available": true,
-      "date": "2027-02-26",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC260227-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133039": {
-      "available": true,
-      "date": "2027-03-01",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC010327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133041": {
-      "available": true,
-      "date": "2027-03-03",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "STCFC030327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133043": {
-      "available": true,
-      "date": "2027-03-05",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC050327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133045": {
-      "available": true,
-      "date": "2027-03-12",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC120327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133047": {
-      "available": true,
-      "date": "2027-03-15",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC150327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133049": {
-      "available": true,
-      "date": "2027-03-17",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC170327-MS",
-      "spots": 7,
-      "status": ""
-    },
-    "133051": {
-      "available": true,
-      "date": "2027-03-19",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC190327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133053": {
-      "available": true,
-      "date": "2027-03-22",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC220327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133055": {
-      "available": true,
-      "date": "2027-03-24",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC240327-MS",
-      "spots": 14,
-      "status": ""
-    },
-    "133057": {
-      "available": true,
-      "date": "2027-03-31",
-      "last_alert": "2026-12-01T12:00:02.826075+00:00",
-      "number": "SCTCFC310327-MS",
-      "spots": 7,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     }
   }
 }
