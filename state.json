@@ -2,7 +2,7 @@
   "consecutive_failures": 0,
   "failure_alerted": false,
   "last_check": "2026-12-05",
-  "last_heartbeat_at": "2026-12-04T17:07:58.515736+00:00",
+  "last_heartbeat_at": "2026-12-05T22:40:38.105116+00:00",
   "last_heartbeat_date": "2026-09-20",
   "sessions": {
     "129607": {
@@ -12,6 +12,22 @@
       "number": "SCTCFC161226-MS",
       "spots": 0,
       "status": "Full"
+    },
+    "129746": {
+      "available": true,
+      "date": "2026-12-17",
+      "last_alert": "2026-12-05T22:40:38.105116+00:00",
+      "number": "SCTCFC171226-OV",
+      "spots": 2,
+      "status": ""
+    },
+    "129755": {
+      "available": true,
+      "date": "2026-12-18",
+      "last_alert": "2026-12-05T22:40:38.105116+00:00",
+      "number": "SCTCFC181226-OV",
+      "spots": 2,
+      "status": ""
     },
     "133015": {
       "available": false,
