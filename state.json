@@ -1,7 +1,7 @@
 {
   "consecutive_failures": 0,
   "failure_alerted": false,
-  "last_check": "2026-12-05",
+  "last_check": "2026-12-06",
   "last_heartbeat_at": "2026-12-05T22:40:38.105116+00:00",
   "last_heartbeat_date": "2026-09-20",
   "sessions": {
@@ -14,20 +14,20 @@
       "status": "Full"
     },
     "129746": {
-      "available": true,
+      "available": false,
       "date": "2026-12-17",
-      "last_alert": "2026-12-05T22:40:38.105116+00:00",
+      "last_alert": null,
       "number": "SCTCFC171226-OV",
-      "spots": 2,
-      "status": ""
+      "spots": 1,
+      "status": "Full"
     },
     "129755": {
-      "available": true,
+      "available": false,
       "date": "2026-12-18",
-      "last_alert": "2026-12-05T22:40:38.105116+00:00",
+      "last_alert": null,
       "number": "SCTCFC181226-OV",
-      "spots": 2,
-      "status": ""
+      "spots": 0,
+      "status": "Full"
     },
     "133015": {
       "available": false,
