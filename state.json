@@ -36,6 +36,22 @@
       "number": "SCTCFC100227-MS",
       "spots": 0,
       "status": "Full"
+    },
+    "133043": {
+      "available": false,
+      "date": "2027-03-05",
+      "last_alert": null,
+      "number": "SCTCFC050327-MS",
+      "spots": 0,
+      "status": "Full"
+    },
+    "133047": {
+      "available": false,
+      "date": "2027-03-15",
+      "last_alert": null,
+      "number": "SCTCFC150327-MS",
+      "spots": 0,
+      "status": "Full"
     }
   }
 }
