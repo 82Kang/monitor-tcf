@@ -2,7 +2,7 @@
   "consecutive_failures": 0,
   "failure_alerted": false,
   "last_check": "2026-12-09",
-  "last_heartbeat_at": "2026-12-08T11:26:23.300840+00:00",
+  "last_heartbeat_at": "2026-12-09T22:24:48.527110+00:00",
   "last_heartbeat_date": "2026-09-20",
   "sessions": {
     "129607": {
@@ -10,6 +10,14 @@
       "date": "2026-12-16",
       "last_alert": null,
       "number": "SCTCFC161226-MS",
+      "spots": 0,
+      "status": "Full"
+    },
+    "129747": {
+      "available": false,
+      "date": "2026-12-17",
+      "last_alert": null,
+      "number": "SCTCFC171226.2-OV",
       "spots": 0,
       "status": "Full"
     },
@@ -34,22 +42,6 @@
       "date": "2027-02-10",
       "last_alert": null,
       "number": "SCTCFC100227-MS",
-      "spots": 0,
-      "status": "Full"
-    },
-    "133043": {
-      "available": false,
-      "date": "2027-03-05",
-      "last_alert": null,
-      "number": "SCTCFC050327-MS",
-      "spots": 0,
-      "status": "Full"
-    },
-    "133047": {
-      "available": false,
-      "date": "2027-03-15",
-      "last_alert": null,
-      "number": "SCTCFC150327-MS",
       "spots": 0,
       "status": "Full"
     }
