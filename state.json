@@ -5,14 +5,6 @@
   "last_heartbeat_at": "2026-12-18T14:48:38.166455+00:00",
   "last_heartbeat_date": "2026-09-20",
   "sessions": {
-    "132923": {
-      "available": false,
-      "date": "2027-01-08",
-      "last_alert": null,
-      "number": "SCTCFC080127-OV",
-      "spots": 1,
-      "status": "Full"
-    },
     "133015": {
       "available": false,
       "date": "2027-01-22",
