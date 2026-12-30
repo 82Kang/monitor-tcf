@@ -4,22 +4,5 @@
   "last_check": "2026-12-30",
   "last_heartbeat_at": "2026-12-30T01:40:01.786272+00:00",
   "last_heartbeat_date": "2026-09-20",
-  "sessions": {
-    "133023": {
-      "available": false,
-      "date": "2027-02-01",
-      "last_alert": null,
-      "number": "SCTCFC010227-MS",
-      "spots": 0,
-      "status": "Full"
-    },
-    "133029": {
-      "available": false,
-      "date": "2027-02-10",
-      "last_alert": null,
-      "number": "SCTCFC100227-MS",
-      "spots": 0,
-      "status": "Full"
-    }
-  }
+  "sessions": {}
 }
